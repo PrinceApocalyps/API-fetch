@@ -7,12 +7,16 @@ function UserCard(props){
   return(
     <>
       <h1>{user.fullName}</h1>
+      <p>Birthday: {user.birthdate}</p>
+      <p>House: {user.hogwartsHouse}</p>
+      <img src={user.image} alt="" />
     </>
   )
 }
 export default function App() {
 
   let [users, setUsers] = useState([])
+  let [loading, setLoading] = useState(true)
 
 
   useEffect(()=>{
@@ -24,17 +28,17 @@ export default function App() {
       let json = await response.json()
       console.log(json)
       setUsers(json)
+      setLoading(false)
     }
 
     fetchUsers()
   },[])
 
+  let data = users.map((user)=><UserCard key={user.index} user={user}></UserCard>)
+
   return (
     <div>
-      {
-        users.map((user)=><UserCard key={user.index} user={user}></UserCard>)
-      }
-      
+      {loading?<p>Loading</p>:data}
     </div>
   )
 }
